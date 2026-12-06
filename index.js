@@ -1,0 +1,37 @@
+const express = require('express')
+const cors = require('cors')
+const cookieParser = require('cookie-parser');
+
+const app = express();
+
+app.use((req, res, next) => {
+
+    const enc = req.headers['content-encoding'] || '';
+    if(enc.includes('br')){
+        return res.status(415).json({message: 'Brotli encoding is not supported.'});
+    }
+        next();
+});
+
+app.use(cors({ 
+    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    credentials: true
+}));
+
+app.use(express.json({ inflate: false }));
+app.use(cookieParser());
+
+app.get('/api/v1/health', (req, res) => {
+    res.status(200).json({ message: 'connectree API is running'});
+
+});
+
+
+app.use((err, req, res, next) => {
+  console.error('Unhandled error:', err.message);
+  res.status(err.status || 500).json({
+    message: err.message || 'Internal server error'
+  });
+});
+
+module.exports = app;
