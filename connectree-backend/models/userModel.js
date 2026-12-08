@@ -35,7 +35,8 @@ async function createUser({username, email, passwordHash, preferredCause = null,
     const [result] = await pool.execute(
         `
         INSERT INTO users (username, email, password_hash, role, preferred_cause, location, availability)
-        VALUES(?, ?, ?, 'volunteer', ?, ?, ?)`, [username, email, passwordHash, preferredCause, location, availability]
+        VALUES(?, ?, ?, 'volunteer', ?, ?, ?)
+        `, [username, email, passwordHash, preferredCause, location, availability]
     )
    
     return await findById(result.insertId)
