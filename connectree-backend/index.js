@@ -2,8 +2,13 @@ const express = require('express')
 const cors = require('cors')
 const cookieParser = require('cookie-parser');
 
+const {apiLimiter} = require('./middlewares/rateLimiter');
+
+const authRoutes = require('./routes/authRoutes'); 
+
 const app = express();
 
+//Blocking brotli encoding as a Node2Shell mitigation
 app.use((req, res, next) => {
 
     const enc = req.headers['content-encoding'] || '';
@@ -18,13 +23,20 @@ app.use(cors({
     credentials: true
 }));
 
-app.use(express.json({ inflate: false }));
+app.use(express.json({ inflate: false })); // second layer of defense against Node2Shell, preventing auto-decompression. 
 app.use(cookieParser());
+
+
+app.use('/api/v1', apiLimiter);
+
 
 app.get('/api/v1/health', (req, res) => {
     res.status(200).json({ message: 'connectree API is running'});
 
 });
+
+
+app.use('/api/v1/auth', authRoutes);
 
 
 app.use((err, req, res, next) => {
