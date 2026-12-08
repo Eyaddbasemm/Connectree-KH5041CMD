@@ -32,6 +32,8 @@ async function  findById(id){
 
 async function createUser({username, email, passwordHash, preferredCause = null, location = null, availability = null}){
 
+
+    //hardcoding volunteer as a default value to protect against role escalation
     const [result] = await pool.execute(
         `
         INSERT INTO users (username, email, password_hash, role, preferred_cause, location, availability)

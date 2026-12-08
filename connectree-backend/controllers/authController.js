@@ -41,7 +41,7 @@ async function logout(req, res, next){
 
     try{
         await authService.logout({userId: req.user?.id || null, ipAddress: req.ip})
-        res.clearCookie('authToken', COOKIE_OPTIONS)
+        res.clearCookie('authToken', COOKIE_OPTIONS) //re-using COOKIE_OPTIONS to make sure that the same exact cookie was cleared
         return res.status(200).json({message: 'Logged out successfully'})
     }
 
