@@ -7,6 +7,9 @@ const {apiLimiter} = require('./middlewares/rateLimiter');
 const authRoutes = require('./routes/authRoutes'); 
 const ngoRoutes = require('./routes/ngoRoutes');
 const programRoutes = require('./routes/programRoutes');
+const applicationRoutes = require('./routes/applicationRoutes');
+const attendanceRoutes = require('./routes/attendanceRoutes');
+const recommendationRoutes = require('./routes/recommendationRoutes');
 
 const app = express();
 
@@ -41,6 +44,9 @@ app.get('/api/v1/health', (req, res) => {
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/ngos', ngoRoutes);
 app.use('/api/v1/programs', programRoutes);
+app.use('/api/v1/applications', applicationRoutes);
+app.use('/api/v1/attendance', attendanceRoutes);
+app.use('/api/v1/recommendations', recommendationRoutes);
 
 
 app.use((err, req, res, next) => {
