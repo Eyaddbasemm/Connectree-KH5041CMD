@@ -9,6 +9,7 @@ const ngoRoutes = require('./routes/ngoRoutes');
 const programRoutes = require('./routes/programRoutes');
 const applicationRoutes = require('./routes/applicationRoutes');
 const attendanceRoutes = require('./routes/attendanceRoutes');
+const recommendationRoutes = require('./routes/recommendationRoutes');
 
 const app = express();
 
@@ -45,6 +46,7 @@ app.use('/api/v1/ngos', ngoRoutes);
 app.use('/api/v1/programs', programRoutes);
 app.use('/api/v1/applications', applicationRoutes);
 app.use('/api/v1/attendance', attendanceRoutes);
+app.use('/api/v1/recommendations', recommendationRoutes);
 
 
 app.use((err, req, res, next) => {
