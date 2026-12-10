@@ -5,6 +5,7 @@ const cookieParser = require('cookie-parser');
 const {apiLimiter} = require('./middlewares/rateLimiter');
 
 const authRoutes = require('./routes/authRoutes'); 
+const ngoRoutes = require('./routes/ngoRoutes');
 
 const app = express();
 
@@ -37,6 +38,7 @@ app.get('/api/v1/health', (req, res) => {
 
 
 app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/ngos', ngoRoutes);
 
 
 app.use((err, req, res, next) => {
