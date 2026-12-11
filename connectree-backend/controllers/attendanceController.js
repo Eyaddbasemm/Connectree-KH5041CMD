@@ -75,4 +75,23 @@ async function verify(req, res, next){
     }
 }
 
-module.exports = {logHours, listMine, listForProgram, verify};
+async function reject(req, res, next){
+
+    try{
+
+        const logId = Number(req.params.id)
+
+        if(!Number.isInteger(logId) || logId <=0){
+            return res.status(400).json({message: 'Invalid attendance id'})
+        }
+
+        await attendanceService.rejectLog({logId, userId: req.user.id})
+
+        return res.status(200).json({message: 'Hours rejected'})
+    }
+    catch(err){
+        next(err);
+    }
+}
+
+module.exports = {logHours, listMine, listForProgram, verify, reject};

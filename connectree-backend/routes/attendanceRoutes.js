@@ -8,5 +8,6 @@ router.post('/', authenticate, authorizeRoles('volunteer'), attendanceController
 router.get('/mine', authenticate, authorizeRoles('volunteer'), attendanceController.listMine)
 router.get('/program/:programId', authenticate, authorizeRoles('ngo'), attendanceController.listForProgram)
 router.patch('/:id/verify', authenticate, authorizeRoles('ngo'), attendanceController.verify)
+router.delete('/:id', authenticate, authorizeRoles('ngo'), attendanceController.reject)
 
 module.exports = router;
