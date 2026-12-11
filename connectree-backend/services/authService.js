@@ -11,7 +11,7 @@ function createError(message, status){
     return err
 }
 
-async function signup({username, email, password, preferredCause, location, availability, ipAddress }){
+async function signup({username, email, password, preferredCause, location, availability, ipAddress, clientId, userAgent, origin}){
 
     const cleanUsername = sanitizeText(username)
     const cleanEmail = normalizeEmail(email)
@@ -53,7 +53,7 @@ async function signup({username, email, password, preferredCause, location, avai
 
     const user = await userModel.createUser({username: cleanUsername, email: cleanEmail, passwordHash, preferredCause: cleanPreferredCause, location: cleanLocation, availability: cleanAvailability})
     
-    const token = signToken({id: user.id, role: user.role})
+    const token = signToken({id: user.id, role: user.role, clientId, userAgent, origin})
 
     await authLogModel.createLog({
         userId: user.id,
@@ -67,7 +67,7 @@ async function signup({username, email, password, preferredCause, location, avai
 }
 
 
-async function login({email, password, ipAddress}){
+async function login({email, password, ipAddress, clientId, userAgent, origin}){
     const cleanEmail = normalizeEmail(email)
     if(!cleanEmail || typeof password !== 'string' || !password){
             await authLogModel.createLog({
@@ -109,7 +109,7 @@ async function login({email, password, ipAddress}){
 
     const { password_hash, ...safeUser } = user;
 
-    const token = signToken({ id: safeUser.id, role: safeUser.role})
+    const token = signToken({id: safeUser.id, role: safeUser.role, clientId, userAgent, origin})
 
     await authLogModel.createLog({
         userId: safeUser.id,

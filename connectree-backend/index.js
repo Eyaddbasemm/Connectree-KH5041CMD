@@ -10,6 +10,7 @@ const programRoutes = require('./routes/programRoutes');
 const applicationRoutes = require('./routes/applicationRoutes');
 const attendanceRoutes = require('./routes/attendanceRoutes');
 const recommendationRoutes = require('./routes/recommendationRoutes');
+const countdownRoutes = require('./routes/countdownRoutes');
 
 const app = express();
 
@@ -47,6 +48,7 @@ app.use('/api/v1/programs', programRoutes);
 app.use('/api/v1/applications', applicationRoutes);
 app.use('/api/v1/attendance', attendanceRoutes);
 app.use('/api/v1/recommendations', recommendationRoutes);
+app.use('/api/v1/countdown', countdownRoutes);
 
 
 app.use((err, req, res, next) => {
