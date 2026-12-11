@@ -1,3 +1,5 @@
+export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+
 export function clientId() {
   let id = localStorage.getItem('clientId')
   if (!id) {
@@ -8,7 +10,7 @@ export function clientId() {
 }
 
 export async function api(path, options = {}) {
-  const res = await fetch('http://localhost:5000' + path, {
+  const res = await fetch(API_URL + path, {
     method: options.method || 'GET',
     headers: {
       'Content-Type': 'application/json',

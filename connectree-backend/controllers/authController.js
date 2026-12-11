@@ -1,6 +1,7 @@
 const authService = require('../services/authService');
 
-const COOKIE_OPTIONS = {httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', path: '/' }
+const isProd = process.env.NODE_ENV === 'production'
+const COOKIE_OPTIONS = {httpOnly: true, sameSite: isProd ? 'none' : 'lax', secure: isProd, path: '/' }
 
 const COOKIE_MAX_AGE = 60 * 60  * 1000
 
