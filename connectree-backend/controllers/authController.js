@@ -8,8 +8,8 @@ async function signup(req, res, next){
 
 
     try {
-        const { username, email, password, preferredCause, location, availability } = req.body || {}
-        const {user, token } = await authService.signup({ username, email, password, preferredCause, location, availability, ipAddress: req.ip})
+        const { username, email, password, preferredCause, location, availability, clientId } = req.body || {}
+        const {user, token } = await authService.signup({ username, email, password, preferredCause, location, availability, ipAddress: req.ip, clientId: clientId || req.get('x-client-id'), userAgent: req.get('user-agent') || '', origin: req.get('origin') || ''})
 
         res.cookie('authToken', token, {...COOKIE_OPTIONS, maxAge: COOKIE_MAX_AGE})
 
@@ -24,9 +24,9 @@ async function signup(req, res, next){
 async function login(req, res, next){
 
     try{
-        const {email, password} = req.body || {}
+        const {email, password, clientId} = req.body || {}
 
-        const {user, token} = await authService.login({email, password, ipAddress: req.ip})
+        const {user, token} = await authService.login({email, password, ipAddress: req.ip, clientId: clientId || req.get('x-client-id'), userAgent: req.get('user-agent') || '', origin: req.get('origin') || ''})
 
         res.cookie('authToken', token, {...COOKIE_OPTIONS, maxAge: COOKIE_MAX_AGE})
 

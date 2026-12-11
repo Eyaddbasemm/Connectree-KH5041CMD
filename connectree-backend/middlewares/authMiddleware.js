@@ -15,6 +15,18 @@ function authenticate(req, res, next){
     try{
 
         const decoded = jwt.verify(token,process.env.JWT_SECRET, {algorithms :['HS256']})
+        const ua = req.get('user-agent') || ''
+        const origin = req.get('origin') || ''
+        const clientId = req.get('x-client-id') || ''
+
+        if((decoded.ua || '') !== ua || (decoded.origin || '') !== origin){
+            return res.status(401).json({message: 'Token is not valid for this browser'})
+        }
+
+        if(decoded.clientId && decoded.clientId !== clientId){
+            return res.status(401).json({message: 'Token is not valid for this browser'})
+        }
+
         req.user = {id: decoded.id, role: decoded.role}
     }
     catch{
