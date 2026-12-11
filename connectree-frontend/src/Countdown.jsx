@@ -50,7 +50,7 @@ export default function Countdown({ onJoin, ctaLabel = 'Volunteer for Cinema Wee
   const seconds = Math.floor((ms % 60000) / 1000)
 
   return (
-    <section id="cinema-week" className="band-forest screen-band">
+    <section id="cinema-week" className="cinema-band screen-band">
       <div className="band-inner text-center">
         <p className="small text-uppercase fw-semibold mb-2" style={{ letterSpacing: '0.14em', color: '#b7c7bc' }}>
           Featured Campaign | Egypt Premiere, December 16, 2026

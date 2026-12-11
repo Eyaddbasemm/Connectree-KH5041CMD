@@ -98,7 +98,7 @@ export default function App() {
       <nav className="site-nav py-2">
         <div className="band-inner d-flex justify-content-between align-items-center flex-wrap gap-2">
           <button className="brand-mark" onClick={goHome}>
-            <span className="brand-dot" />
+            <img src="/logo.png" alt="Connectree logo" className="brand-logo" />
             Connectree
           </button>
 
@@ -180,8 +180,9 @@ export default function App() {
         <div className="band-inner">
           <div className="row g-4">
             <div className="col-md-5">
-              <div className="display-title mb-2" style={{ fontSize: '1.5rem', color: '#ffffff' }}>
-                Connectree
+              <div className="d-flex align-items-center gap-2 mb-2">
+                <img src="/logo.png" alt="Connectree logo" className="brand-logo" />
+                <span className="display-title" style={{ fontSize: '1.5rem', color: '#ffffff' }}>Connectree</span>
               </div>
               <p className="small mb-0" style={{ maxWidth: 360, color: 'rgba(244, 246, 238, 0.72)' }}>
                 Connecting people with local volunteer programs across Egypt, from neighborhood cleanups to community events.

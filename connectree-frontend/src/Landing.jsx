@@ -73,8 +73,8 @@ export default function Landing({ user, goSignup, goLogin, goDashboard }) {
     <div>
       <section id="top" className="band-sage screen-band">
         <div className="band-inner">
-          <div className="row align-items-center g-4">
-            <div className="col-lg-9">
+          <div className="row align-items-center g-5">
+            <div className="col-lg-7">
               <p className="small text-uppercase fw-semibold mb-3" style={{ letterSpacing: '0.12em', color: '#516158' }}>
                 Volunteering Across Egypt
               </p>
@@ -82,7 +82,7 @@ export default function Landing({ user, goSignup, goLogin, goDashboard }) {
                 Give your time.<br />
                 <span className="hero-accent">Grow your city.</span>
               </h1>
-              <p className="fs-5 mb-4" style={{ maxWidth: 600, color: '#394940' }}>
+              <p className="fs-5 mb-4" style={{ maxWidth: 560, color: '#394940' }}>
                 Find local volunteer programs in Cairo and Alexandria, apply in seconds, and keep track of every hour you put in.
               </p>
               <div className="d-flex flex-wrap gap-3">
@@ -93,6 +93,9 @@ export default function Landing({ user, goSignup, goLogin, goDashboard }) {
                 )}
                 <button className="btn btn-outline-brand btn-lg" onClick={() => scrollTo('open-programs')}>Browse Programs</button>
               </div>
+            </div>
+            <div className="col-lg-5">
+              <img src="/hero.png" alt="Volunteers planting trees in Cairo" className="hero-img" />
             </div>
           </div>
         </div>
