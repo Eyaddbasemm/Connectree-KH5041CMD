@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { clientId } from "./api";
+import { API_URL, clientId } from "./api";
 
 export default function Login({ onSuccess, goSignup }){
     const [email, setEmail] = useState('')
@@ -9,7 +9,7 @@ export default function Login({ onSuccess, goSignup }){
     async function submit(e){
         e.preventDefault()
 
-        const res = await fetch('http://localhost:5000/api/v1/auth/login', {
+        const res = await fetch(API_URL + '/api/v1/auth/login', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             credentials: 'include',

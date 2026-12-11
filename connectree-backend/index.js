@@ -13,6 +13,7 @@ const recommendationRoutes = require('./routes/recommendationRoutes');
 const countdownRoutes = require('./routes/countdownRoutes');
 
 const app = express();
+app.set('trust proxy', 1);
 
 //Blocking brotli encoding as a Node2Shell mitigation
 app.use((req, res, next) => {
@@ -24,8 +25,12 @@ app.use((req, res, next) => {
         next();
 });
 
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+    .split(',')
+    .map((item) => item.trim());
+
 app.use(cors({ 
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    origin: allowedOrigins,
     credentials: true
 }));
 
@@ -37,7 +42,10 @@ app.use('/api/v1', apiLimiter);
 
 
 app.get('/api/v1/health', (req, res) => {
-    res.status(200).json({ message: 'connectree API is running'});
+    res.status(200).json({
+        message: 'connectree API is running',
+        instance: process.env.INSTANCE_NAME || 'local'
+    });
 
 });
 
