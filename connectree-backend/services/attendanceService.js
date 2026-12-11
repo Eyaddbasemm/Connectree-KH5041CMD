@@ -37,6 +37,12 @@ async function logHours({userId, applicationId, hours}){
         throw createError('Hours can only be logged on an accepted application', 400)
     }
 
+    const pending = await attendanceModel.findPendingByApplicationId(applicationId)
+
+    if(pending){
+        throw createError('You already have pending hours waiting for NGO verification on this program', 409)
+    }
+
     return await attendanceModel.createLog({applicationId, hours: loggedHours})
 }
 
@@ -82,4 +88,23 @@ async function verify({logId, userId}){
     return await attendanceModel.verifyLog(logId, userId)
 }
 
-module.exports = {logHours, listMine, listForProgram, verify};
+async function rejectLog({logId, userId}){
+
+    const log = await attendanceModel.findById(logId)
+
+    if(!log){
+        throw createError('Attendance log not found', 404)
+    }
+
+    if(Number(log.ngo_user_id) !== Number(userId)){
+        throw createError('You can only reject hours for your own programs', 403)
+    }
+
+    if(log.verified_by){
+        throw createError('Verified hours cannot be rejected', 400)
+    }
+
+    return await attendanceModel.deleteLog(logId)
+}
+
+module.exports = {logHours, listMine, listForProgram, verify, rejectLog};

@@ -62,13 +62,28 @@ async function sumByProgram(programId){
         FROM attendance_logs l
         INNER JOIN applications a ON l.application_id = a.id
         INNER JOIN users u ON a.volunteer_id = u.id
-        WHERE a.program_id = ?
+        WHERE a.program_id = ? AND l.verified_by IS NOT NULL
         GROUP BY a.volunteer_id, u.username
         `,
         [programId]
     )
 
     return rows
+}
+
+async function findPendingByApplicationId(applicationId){
+
+    const [rows] = await pool.execute(
+        `
+        SELECT id
+        FROM attendance_logs
+        WHERE application_id = ? AND verified_by IS NULL
+        LIMIT 1
+        `,
+        [applicationId]
+    )
+
+    return rows[0] || null
 }
 
 async function createLog({applicationId, hours}){
@@ -98,4 +113,14 @@ async function verifyLog(id, verifiedBy){
     return await findById(id)
 }
 
-module.exports = {findById, findByVolunteerId, findByProgramId, sumByProgram, createLog, verifyLog};
+async function deleteLog(id){
+
+    const [result] = await pool.execute(
+        'DELETE FROM attendance_logs WHERE id = ?',
+        [id]
+    )
+
+    return result.affectedRows > 0
+}
+
+module.exports = {findById, findByVolunteerId, findByProgramId, sumByProgram, findPendingByApplicationId, createLog, verifyLog, deleteLog};
