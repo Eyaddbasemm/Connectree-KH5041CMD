@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react'
 import { api } from './api'
 
+function pillForStatus(status) {
+  if (status === 'accepted') return 'status-pill status-open ms-2'
+  if (status === 'rejected') return 'status-pill status-rejected ms-2'
+  return 'status-pill status-pending ms-2'
+}
+
 const emptyProgram = {
   title: '',
   description: '',
@@ -127,154 +133,244 @@ export default function NgoHome() {
     }
   }
 
+  async function rejectLog(logId) {
+    try {
+      await api('/api/v1/attendance/' + logId, { method: 'DELETE' })
+      setFeedback({ type: 'success', text: 'Pending hours rejected.' })
+      if (selectedProgram) await openHours(selectedProgram)
+    } catch (err) {
+      setFeedback({ type: 'danger', text: err.message })
+    }
+  }
+
   return (
-    <div>
-      {feedback.text && (
-        <div className={'alert alert-' + feedback.type + ' py-2'}>{feedback.text}</div>
-      )}
-
-      <div className="row g-4">
-        <div className="col-lg-4">
-          <form onSubmit={createProgram} className="clean-card p-4">
-            <h1 className="h4 mb-3">Publish a program</h1>
-
-            <label className="form-label small fw-semibold">Title</label>
-            <input className="form-control mb-2" placeholder="e.g. Nile Cleanup" value={form.title} onChange={(e) => setField('title', e.target.value)} />
-
-            <label className="form-label small fw-semibold">Description</label>
-            <textarea className="form-control mb-2" rows="3" placeholder="What volunteers will do" value={form.description} onChange={(e) => setField('description', e.target.value)} />
-
-            <div className="row g-2 mb-2">
-              <div className="col-6">
-                <label className="form-label small fw-semibold">Cause</label>
-                <input className="form-control" value={form.cause} onChange={(e) => setField('cause', e.target.value)} />
-              </div>
-              <div className="col-6">
-                <label className="form-label small fw-semibold">Location</label>
-                <input className="form-control" value={form.location} onChange={(e) => setField('location', e.target.value)} />
-              </div>
-            </div>
-
-            <div className="row g-2 mb-3">
-              <div className="col-7">
-                <label className="form-label small fw-semibold">Availability</label>
-                <input className="form-control" value={form.availability} onChange={(e) => setField('availability', e.target.value)} />
-              </div>
-              <div className="col-5">
-                <label className="form-label small fw-semibold">Max spots</label>
-                <input className="form-control" type="number" min="1" max="500" value={form.maxVolunteers} onChange={(e) => setField('maxVolunteers', e.target.value)} />
-              </div>
-            </div>
-
-            <button className="btn btn-brand w-100" type="submit">Create program</button>
-          </form>
+    <div className="workspace-wrap">
+      <section className="workspace-bar">
+        <div className="band-inner">
+          <h1 className="display-title mb-1" style={{ fontSize: 'clamp(2rem, 4.5vw, 3.2rem)', color: '#ffffff' }}>
+            NGO Dashboard
+          </h1>
+          <p className="mb-0" style={{ color: 'rgba(244, 246, 238, 0.78)' }}>
+            Publish volunteer opportunities, review applicants, and verify service hours.
+          </p>
         </div>
+      </section>
 
-        <div className="col-lg-8">
-          <h2 className="h4 mb-3">My programs ({programs.length})</h2>
-
-          {programs.length === 0 ? (
-            <div className="clean-card p-4 text-secondary mb-4">You have not created any programs yet.</div>
-          ) : (
-            programs.map((program) => (
-              <div key={program.id} className="clean-card p-3 mb-3">
-                <div className="d-flex justify-content-between align-items-start flex-wrap gap-2">
-                  <div>
-                    <strong>{program.title}</strong>
-                    <span className={program.status === 'open' ? 'badge text-bg-success ms-2' : 'badge text-bg-secondary ms-2'}>
-                      {program.status}
-                    </span>
-                    <div className="small text-secondary mt-1">
-                      {program.cause} · {program.location} · {program.availability} · {program.accepted_count}/{program.max_volunteers} accepted
-                    </div>
-                  </div>
-                  <div className="d-flex flex-wrap gap-2">
-                    <button className="btn btn-outline-brand btn-sm" onClick={() => openApplications(program)}>Applications</button>
-                    <button className="btn btn-outline-brand btn-sm" onClick={() => openHours(program)}>Hours & Totals</button>
-                    <button className="btn btn-outline-secondary btn-sm" onClick={() => toggleStatus(program)}>
-                      {program.status === 'open' ? 'Close' : 'Reopen'}
-                    </button>
-                    <button className="btn btn-outline-danger btn-sm" onClick={() => deleteProgram(program.id)}>Delete</button>
-                  </div>
-                </div>
-              </div>
-            ))
+      <section className="py-5">
+        <div className="band-inner">
+          {feedback.text && (
+            <div className={'alert alert-' + feedback.type + ' py-2 mb-4'}>{feedback.text}</div>
           )}
 
-          {selectedProgram && (
-            <div className="clean-card p-4 mt-3">
+          <div className="row g-4 align-items-start">
+            <div className="col-lg-4">
+              <form onSubmit={createProgram} className="clean-panel p-4 shadow-sm">
+                <h2 className="display-title h4 mb-1" style={{ color: '#102a1f' }}>Publish a Program</h2>
+                <p className="small text-secondary mb-4">Add a new listing for volunteers to apply to.</p>
+
+                <label className="form-label small fw-semibold">Title</label>
+                <input
+                  className="form-control field-input mb-3"
+                  placeholder="e.g. Nile Cleanup"
+                  value={form.title}
+                  onChange={(e) => setField('title', e.target.value)}
+                />
+
+                <label className="form-label small fw-semibold">Description</label>
+                <textarea
+                  className="form-control field-input mb-3"
+                  rows="3"
+                  placeholder="What volunteers will do"
+                  value={form.description}
+                  onChange={(e) => setField('description', e.target.value)}
+                />
+
+                <div className="row g-2 mb-3">
+                  <div className="col-6">
+                    <label className="form-label small fw-semibold">Cause</label>
+                    <select className="form-select field-input" value={form.cause} onChange={(e) => setField('cause', e.target.value)}>
+                      <option value="Environment">Environment</option>
+                      <option value="Education">Education</option>
+                      <option value="Community">Community</option>
+                      <option value="Healthcare">Healthcare</option>
+                    </select>
+                  </div>
+                  <div className="col-6">
+                    <label className="form-label small fw-semibold">City</label>
+                    <input
+                      className="form-control field-input"
+                      value={form.location}
+                      onChange={(e) => setField('location', e.target.value)}
+                    />
+                  </div>
+                </div>
+
+                <div className="row g-2 mb-4">
+                  <div className="col-7">
+                    <label className="form-label small fw-semibold">Availability</label>
+                    <select className="form-select field-input" value={form.availability} onChange={(e) => setField('availability', e.target.value)}>
+                      <option value="Weekends">Weekends</option>
+                      <option value="Weekdays">Weekdays</option>
+                      <option value="Flexible">Flexible</option>
+                    </select>
+                  </div>
+                  <div className="col-5">
+                    <label className="form-label small fw-semibold">Max spots</label>
+                    <input
+                      className="form-control field-input"
+                      type="number"
+                      min="1"
+                      max="500"
+                      value={form.maxVolunteers}
+                      onChange={(e) => setField('maxVolunteers', e.target.value)}
+                    />
+                  </div>
+                </div>
+
+                <button className="btn btn-brand w-100 py-2" type="submit">Create program</button>
+              </form>
+            </div>
+
+            <div className="col-lg-8">
               <div className="d-flex justify-content-between align-items-center mb-3">
-                <h3 className="h5 mb-0">
-                  {selectedProgram.title} — {panelTab === 'applications' ? 'Applications' : 'Hours & Totals'}
-                </h3>
-                <button className="btn btn-outline-brand btn-sm" onClick={() => setSelectedProgram(null)}>Close panel</button>
+                <h2 className="display-title h4 mb-0" style={{ color: '#102a1f' }}>
+                  Published Programs ({programs.length})
+                </h2>
               </div>
 
-              {panelTab === 'applications' ? (
-                applications.length === 0 ? (
-                  <p className="small text-secondary mb-0">No volunteer applications yet.</p>
-                ) : (
-                  applications.map((item) => (
-                    <div key={item.id} className="d-flex justify-content-between align-items-center flex-wrap gap-2 py-2 border-bottom">
-                      <div>
-                        <strong className="small">{item.username}</strong>
-                        <span className="small text-secondary ms-2">{item.email}</span>
-                        <span className="badge text-bg-secondary ms-2">{item.status}</span>
+              {programs.length === 0 ? (
+                <div className="clean-panel p-5 text-center text-secondary">
+                  You have not created any programs yet.
+                </div>
+              ) : (
+                programs.map((program) => {
+                  const filled = Number(program.accepted_count)
+                  const max = Number(program.max_volunteers)
+                  const percent = max > 0 ? Math.min(100, Math.round((filled / max) * 100)) : 0
+
+                  return (
+                    <div key={program.id} className="clean-panel p-4 mb-3 shadow-sm">
+                      <div className="d-flex justify-content-between align-items-start gap-2 mb-2">
+                        <div>
+                          <div className="d-flex align-items-center gap-2 flex-wrap">
+                            <h3 className="h5 fw-bold mb-0">{program.title}</h3>
+                            <span className={program.status === 'open' ? 'status-pill status-open' : 'status-pill status-closed'}>
+                              {program.status}
+                            </span>
+                          </div>
+                          <div className="small text-secondary mt-1">
+                            {program.cause}, {program.location}, {program.availability}
+                          </div>
+                        </div>
+                        <span className="small fw-semibold text-secondary">
+                          {filled} / {max} spots
+                        </span>
                       </div>
-                      <div className="d-flex gap-2">
-                        <button className="btn btn-brand btn-sm" onClick={() => reviewApplication(item.id, 'accepted')}>Accept</button>
-                        <button className="btn btn-outline-danger btn-sm" onClick={() => reviewApplication(item.id, 'rejected')}>Reject</button>
+
+                      <div className="capacity-track mb-3">
+                        <div className="capacity-fill" style={{ width: percent + '%' }} />
+                      </div>
+
+                      <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2 border-top">
+                        <div className="d-flex flex-wrap gap-2">
+                          <button className="btn btn-brand btn-sm" onClick={() => openApplications(program)}>Applications</button>
+                          <button className="btn btn-outline-brand btn-sm" onClick={() => openHours(program)}>Hours & Totals</button>
+                        </div>
+                        <div className="d-flex flex-wrap gap-2">
+                          <button className="btn btn-outline-brand btn-sm" onClick={() => toggleStatus(program)}>
+                            {program.status === 'open' ? 'Close' : 'Reopen'}
+                          </button>
+                          <button className="btn btn-outline-danger-pill btn-sm" onClick={() => deleteProgram(program.id)}>
+                            Delete
+                          </button>
+                        </div>
                       </div>
                     </div>
-                  ))
-                )
-              ) : (
-                <div>
-                  <h4 className="h6 text-secondary mb-2">Volunteer hours summary</h4>
-                  {attendance.totals.length === 0 ? (
-                    <p className="small text-secondary">No hours logged for this program yet.</p>
-                  ) : (
-                    <table className="table table-sm mb-4">
-                      <thead>
-                        <tr>
-                          <th>Volunteer</th>
-                          <th>Total Hours</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {attendance.totals.map((row) => (
-                          <tr key={row.volunteer_id}>
-                            <td>{row.username}</td>
-                            <td><strong>{Number(row.total_hours).toFixed(2)}h</strong></td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  )}
+                  )
+                })
+              )}
 
-                  <h4 className="h6 text-secondary mb-2">Individual logs</h4>
-                  {attendance.logs.length === 0 ? (
-                    <p className="small text-secondary mb-0">No logs to review.</p>
-                  ) : (
-                    attendance.logs.map((log) => (
-                      <div key={log.id} className="d-flex justify-content-between align-items-center py-2 border-bottom">
-                        <div className="small">
-                          <strong>{log.username}</strong> · {log.hours_logged} hours
+              {selectedProgram && (
+                <div className="clean-panel p-4 mt-4 shadow-sm">
+                  <div className="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                    <h3 className="h5 fw-bold mb-0">
+                      {selectedProgram.title} - {panelTab === 'applications' ? 'Applications' : 'Hours & Totals'}
+                    </h3>
+                    <button className="btn btn-outline-brand btn-sm" onClick={() => setSelectedProgram(null)}>Close</button>
+                  </div>
+
+                  {panelTab === 'applications' ? (
+                    applications.length === 0 ? (
+                      <p className="small text-secondary mb-0">No volunteer applications yet.</p>
+                    ) : (
+                      applications.map((item) => (
+                        <div key={item.id} className="d-flex justify-content-between align-items-center flex-wrap gap-2 py-3 border-bottom">
+                          <div>
+                            <strong className="small">{item.username}</strong>
+                            <span className="small text-secondary ms-2">{item.email}</span>
+                            <span className={pillForStatus(item.status)}>
+                              {item.status}
+                            </span>
+                          </div>
+                          <div className="d-flex gap-2">
+                            <button className="btn btn-brand btn-sm" onClick={() => reviewApplication(item.id, 'accepted')}>Accept</button>
+                            <button className="btn btn-outline-danger-pill btn-sm" onClick={() => reviewApplication(item.id, 'rejected')}>Reject</button>
+                          </div>
                         </div>
-                        {log.verified_by ? (
-                          <span className="badge text-bg-success">Verified</span>
-                        ) : (
-                          <button className="btn btn-brand btn-sm" onClick={() => verifyLog(log.id)}>Verify</button>
-                        )}
-                      </div>
-                    ))
+                      ))
+                    )
+                  ) : (
+                    <div>
+                      <h4 className="h6 text-secondary mb-2">Volunteer hours summary</h4>
+                      {attendance.totals.length === 0 ? (
+                        <p className="small text-secondary">No hours logged for this program yet.</p>
+                      ) : (
+                        <table className="table table-sm mb-4">
+                          <thead>
+                            <tr>
+                              <th>Volunteer</th>
+                              <th>Total Hours</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {attendance.totals.map((row) => (
+                              <tr key={row.volunteer_id}>
+                                <td>{row.username}</td>
+                                <td><strong>{Number(row.total_hours).toFixed(2)}h</strong></td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      )}
+
+                      <h4 className="h6 text-secondary mb-2">Individual logs</h4>
+                      {attendance.logs.length === 0 ? (
+                        <p className="small text-secondary mb-0">No logs to review.</p>
+                      ) : (
+                        attendance.logs.map((log) => (
+                          <div key={log.id} className="d-flex justify-content-between align-items-center py-2 border-bottom">
+                            <div className="small">
+                              <strong>{log.username}</strong> - {log.hours_logged} hours
+                            </div>
+                            {log.verified_by ? (
+                              <span className="status-pill status-open">Verified</span>
+                            ) : (
+                              <div className="d-flex gap-2">
+                                <button className="btn btn-brand btn-sm" onClick={() => verifyLog(log.id)}>Verify</button>
+                                <button className="btn btn-outline-danger-pill btn-sm" onClick={() => rejectLog(log.id)}>Reject</button>
+                              </div>
+                            )}
+                          </div>
+                        ))
+                      )}
+                    </div>
                   )}
                 </div>
               )}
             </div>
-          )}
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   )
 }
