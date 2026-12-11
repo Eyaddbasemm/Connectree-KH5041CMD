@@ -27,8 +27,7 @@ export default function Login({ onSuccess, goSignup }){
 
     return(
         <div className="py-4 mx-auto" style={{ maxWidth: 440 }}>
-            <form onSubmit={submit} className="card border-0 shadow-sm p-4">
-                <p className="text-success fw-bold small mb-1">Welcome back</p>
+            <form onSubmit={submit} className="clean-card p-4">
                 <h1 className="h4 mb-3">Log in to Connectree</h1>
 
                 <label className="form-label small fw-semibold">Email</label>
@@ -49,8 +48,8 @@ export default function Login({ onSuccess, goSignup }){
                     onChange={(e) => setPassword(e.target.value)}
                 />
 
-                <button className="btn btn-success w-100 mb-2" type="submit">Log in</button>
-                <button className="btn btn-link btn-sm text-success w-100" type="button" onClick={goSignup}>
+                <button className="btn btn-brand w-100 mb-2" type="submit">Log in</button>
+                <button className="btn btn-link btn-sm text-dark w-100" type="button" onClick={goSignup}>
                     New here? Create an account
                 </button>
                 {message && <p className="mt-3 mb-0 text-danger small">{message}</p>}

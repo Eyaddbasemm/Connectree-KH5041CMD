@@ -43,7 +43,6 @@ export default function App() {
     try {
       await api('/api/v1/auth/logout', { method: 'POST' })
     } catch {
-      // clear local UI state even if cookie already expired
     }
     setUser(null)
     setPage('home')
@@ -52,27 +51,34 @@ export default function App() {
   const navLinks = !user
     ? [['home', 'Home'], ['countdown', 'Countdown']]
     : user.role === 'volunteer'
-      ? [['programs', 'Programs'], ['recommended', 'For you'], ['applications', 'My applications'], ['countdown', 'Countdown']]
+      ? [
+          ['programs', 'Explore'],
+          ['recommended', 'For you'],
+          ['applications', 'Applications & Hours'],
+          ['ngo-apply', 'Become an NGO'],
+          ['countdown', 'Countdown']
+        ]
       : user.role === 'ngo'
-        ? [['ngo', 'My programs'], ['countdown', 'Countdown']]
-        : [['admin', 'Pending NGOs'], ['countdown', 'Countdown']]
+        ? [['ngo', 'My Programs'], ['countdown', 'Countdown']]
+        : [['admin', 'NGO Verification'], ['countdown', 'Countdown']]
 
   return (
     <div className="site">
-      <nav className="navbar navbar-expand navbar-dark bg-success shadow-sm">
+      <nav className="site-nav py-3">
         <div className="container d-flex justify-content-between align-items-center flex-wrap gap-2">
           <button
-            className="navbar-brand btn btn-link text-white text-decoration-none fw-bold p-0"
+            className="brand-mark"
             onClick={() => setPage(defaultPageFor(user))}
           >
+            <span className="brand-dot" />
             Connectree
           </button>
 
-          <div className="d-flex flex-wrap gap-2">
+          <div className="d-flex flex-wrap gap-1">
             {navLinks.map(([id, label]) => (
               <button
                 key={id}
-                className={page === id ? 'btn btn-light btn-sm text-success fw-semibold' : 'btn btn-outline-light btn-sm'}
+                className={page === id ? 'nav-pill active' : 'nav-pill'}
                 onClick={() => setPage(id)}
               >
                 {label}
@@ -83,13 +89,13 @@ export default function App() {
           <div className="d-flex align-items-center gap-2">
             {!user ? (
               <>
-                <button className="btn btn-outline-light btn-sm" onClick={() => setPage('login')}>Log in</button>
-                <button className="btn btn-light btn-sm text-success fw-semibold" onClick={() => setPage('signup')}>Sign up</button>
+                <button className="btn btn-outline-brand btn-sm" onClick={() => setPage('login')}>Log in</button>
+                <button className="btn btn-brand btn-sm" onClick={() => setPage('signup')}>Sign up</button>
               </>
             ) : (
               <>
-                <span className="badge bg-light text-success">{user.username} · {user.role}</span>
-                <button className="btn btn-outline-light btn-sm" onClick={logout}>Log out</button>
+                <span className="tag-pill">{user.username} · {user.role}</span>
+                <button className="btn btn-outline-brand btn-sm" onClick={logout}>Log out</button>
               </>
             )}
           </div>
@@ -98,7 +104,7 @@ export default function App() {
 
       <main key={page} className="container py-4 page-fade">
         {checking ? (
-          <p className="text-secondary">Checking session...</p>
+          <p className="text-secondary">Loading...</p>
         ) : !user ? (
           <>
             {page === 'home' && (
@@ -114,7 +120,7 @@ export default function App() {
           </>
         ) : (
           <>
-            {user.role === 'volunteer' && page !== 'countdown' && <VolunteerHome view={page} />}
+            {user.role === 'volunteer' && page !== 'countdown' && <VolunteerHome view={page} user={user} />}
             {user.role === 'ngo' && page === 'ngo' && <NgoHome />}
             {user.role === 'admin' && page === 'admin' && <AdminHome />}
             {page === 'countdown' && <Countdown />}
@@ -125,7 +131,7 @@ export default function App() {
       <footer className="bg-white border-top py-3 mt-auto">
         <div className="container d-flex justify-content-between align-items-center flex-wrap gap-2 small text-secondary">
           <span><strong>Connectree</strong> — Connecting Volunteers & Verified NGOs</span>
-          <span>KH5041CMD Web Development</span>
+          <span>Cairo, Egypt</span>
         </div>
       </footer>
     </div>

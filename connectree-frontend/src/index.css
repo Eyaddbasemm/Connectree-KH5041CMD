@@ -1,8 +1,20 @@
+:root {
+  --brand: #1b4332;
+  --brand-mid: #2d6a4f;
+  --brand-soft: #e6f2eb;
+  --bg: #f6f7f4;
+  --surface: #ffffff;
+  --border: #e1e7e3;
+  --ink: #16221a;
+  --muted: #5a6a60;
+}
+
 body {
   margin: 0;
-  background: #f4f7f4;
-  color: #1d2b1f;
+  background: var(--bg);
+  color: var(--ink);
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 .site {
@@ -15,18 +27,108 @@ body {
   flex: 1;
 }
 
-.hero-section {
-  background: linear-gradient(135deg, #14532d 0%, #198754 100%);
+.site-nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--brand);
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--brand-mid);
+  display: inline-block;
+}
+
+.nav-pill {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-pill:hover {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.nav-pill.active {
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.btn-brand {
+  background: var(--brand);
+  border-color: var(--brand);
   color: #ffffff;
-  border-radius: 16px;
+}
+
+.btn-brand:hover {
+  background: var(--brand-mid);
+  border-color: var(--brand-mid);
+  color: #ffffff;
+}
+
+.btn-outline-brand {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--ink);
+}
+
+.btn-outline-brand:hover {
+  background: var(--brand-soft);
+  border-color: var(--brand-mid);
+  color: var(--brand);
+}
+
+.hero-panel {
+  background: linear-gradient(135deg, #133124 0%, #1f513b 100%);
+  color: #ffffff;
+  border-radius: 20px;
+}
+
+.clean-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.tag-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--brand-soft);
+  color: var(--brand);
 }
 
 .step-badge {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: #d1e7dd;
-  color: #14532d;
+  background: var(--brand-soft);
+  color: var(--brand);
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -34,17 +136,26 @@ body {
 }
 
 .countdown-box {
-  background: #edf5ef;
+  background: var(--bg);
+  border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 16px 12px;
+  padding: 16px 10px;
   text-align: center;
 }
 
 .countdown-number {
-  font-size: 2rem;
+  font-size: 1.9rem;
   font-weight: 700;
-  color: #14532d;
+  color: var(--brand);
   line-height: 1.1;
+}
+
+.section-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand-mid);
 }
 
 .lift {
@@ -53,7 +164,7 @@ body {
 
 .lift:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(20, 83, 45, 0.12) !important;
+  box-shadow: 0 12px 24px rgba(20, 51, 36, 0.09);
 }
 
 .page-fade {
@@ -72,7 +183,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lift {
+  .lift,
+  .nav-pill {
     transition: none;
   }
   .lift:hover {

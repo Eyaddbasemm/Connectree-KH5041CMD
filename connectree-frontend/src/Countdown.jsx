@@ -30,8 +30,8 @@ export default function Countdown({ compact = false }) {
     return () => clearInterval(tickTimer)
   }, [])
 
-  if (message) return <p className="text-danger">{message}</p>
-  if (!info || remainingMs === null) return <p className="text-secondary">Loading server countdown...</p>
+  if (message) return <div className="alert alert-danger">{message}</div>
+  if (!info || remainingMs === null) return <p className="text-secondary">Loading...</p>
 
   const days = Math.floor(remainingMs / 86400000)
   const hours = Math.floor((remainingMs % 86400000) / 3600000)
@@ -46,13 +46,13 @@ export default function Countdown({ compact = false }) {
   ]
 
   return (
-    <div className="card border-0 shadow-sm p-4">
-      <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <div className="clean-card p-4">
+      <div className="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
         <div>
-          <span className="badge text-bg-success mb-2">Server-Synced Countdown</span>
+          <span className="tag-pill mb-2">Special Event</span>
           <h2 className={compact ? 'h5 mb-1' : 'h3 mb-1'}>{info.title} — {info.place}</h2>
           <p className="text-secondary small mb-0">
-            Release: December 16, 2026 ({info.timeZone}) · Accurate regardless of local device clock
+            Egypt Premiere · December 16, 2026
           </p>
         </div>
       </div>
