@@ -197,11 +197,11 @@ export default function NgoHome() {
                   </div>
                   <div className="col-6">
                     <label className="form-label small fw-semibold">City</label>
-                    <input
-                      className="form-control field-input"
-                      value={form.location}
-                      onChange={(e) => setField('location', e.target.value)}
-                    />
+                    <select className="form-select field-input" value={form.location} onChange={(e) => setField('location', e.target.value)}>
+                      <option value="Cairo">Cairo</option>
+                      <option value="Alexandria">Alexandria</option>
+                      <option value="Giza">Giza</option>
+                    </select>
                   </div>
                 </div>
 
