@@ -186,12 +186,12 @@ export default function VolunteerHome({ view, user }) {
                     </select>
                   </div>
                   <div className="col-md-2">
-                    <input
-                      className="form-control field-input"
-                      placeholder="City"
-                      value={location}
-                      onChange={(e) => setLocation(e.target.value)}
-                    />
+                    <select className="form-select field-input" value={location} onChange={(e) => setLocation(e.target.value)}>
+                      <option value="">All cities</option>
+                      <option value="Cairo">Cairo</option>
+                      <option value="Alexandria">Alexandria</option>
+                      <option value="Giza">Giza</option>
+                    </select>
                   </div>
                   <div className="col-md-3 d-flex gap-2">
                     <button className="btn btn-brand flex-fill" type="submit">Filter</button>
